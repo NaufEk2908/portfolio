@@ -1,0 +1,1512 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NaufaEka | Portfolio (Print Layout)</title>
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Boxicons for Icons -->
+    <link
+      href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+      rel="stylesheet"
+    />
+    <!-- Custom CSS Stylesheet for self-contained layout -->
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        text-decoration: none;
+        border: none;
+        outline: none;
+        scroll-behavior: smooth;
+        font-family: "Poppins", sans-serif;
+      }
+
+      :root {
+        --bg-color: #faf9ff; /* Premium light background */
+        --second-bg-color: #ffffff; /* Pure white for cards and boxes */
+        --text-color: #1f1e26; /* Dark charcoal text */
+        --text-muted: #6b7280; /* Neutral grey text */
+        --main-color: #7c3aed; /* Electric violet */
+        --main-color-hover: #6d28d9; /* Deep violet */
+        --accent-color: #06b6d4; /* Neon cyan */
+        --border-color: #e9e8f5; /* Soft light purple-grey border */
+        --shadow: 0 10px 30px rgba(124, 58, 237, 0.04); /* Light lavender card shadow */
+      }
+
+      html {
+        font-size: 62.5%;
+        overflow-x: hidden;
+      }
+
+      body {
+        background: var(--bg-color);
+        color: var(--text-color);
+      }
+
+      section {
+        min-height: 100vh;
+        padding: 10rem 9% 6rem;
+      }
+
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 10px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--bg-color);
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #e9e8f5;
+        border-radius: 5px;
+        border: 2px solid var(--bg-color);
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--main-color);
+      }
+
+      /* Custom Interactive Cursor */
+      html,
+      body {
+        cursor: none;
+      }
+
+      a,
+      button,
+      input,
+      textarea,
+      select,
+      .logo,
+      #menu-icon,
+      .social-media a,
+      .footer-iconTop a,
+      .contact-item {
+        cursor: none !important;
+      }
+
+      .custom-cursor-dot {
+        width: 8px;
+        height: 8px;
+        background-color: var(--main-color);
+        position: fixed;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9999;
+        transition:
+          width 0.2s,
+          height 0.2s,
+          background-color 0.2s;
+      }
+
+      .custom-cursor-outline {
+        width: 40px;
+        height: 40px;
+        border: 2px solid rgba(124, 58, 237, 0.3);
+        position: fixed;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 9998;
+        transition:
+          transform 0.1s ease-out,
+          width 0.3s,
+          height 0.3s,
+          border-color 0.3s,
+          background-color 0.3s;
+      }
+
+      /* Custom cursor modifier classes added via JS */
+      .custom-cursor-outline.hovered {
+        width: 60px;
+        height: 60px;
+        border-color: var(--main-color);
+        background-color: rgba(124, 58, 237, 0.05);
+      }
+
+      .custom-cursor-dot.hovered {
+        width: 12px;
+        height: 12px;
+        background-color: var(--main-color-hover);
+      }
+
+      /* Click ripple */
+      .cursor-ripple {
+        width: 10px;
+        height: 10px;
+        border: 2px solid var(--main-color);
+        border-radius: 50%;
+        position: fixed;
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+        z-index: 9997;
+        animation: ripple-effect 0.6s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+      }
+
+      @keyframes ripple-effect {
+        0% {
+          width: 10px;
+          height: 10px;
+          opacity: 1;
+        }
+        100% {
+          width: 90px;
+          height: 90px;
+          opacity: 0;
+        }
+      }
+
+      /* Spotlight mouse tracker */
+      .cursor-glow-bg {
+        width: 800px;
+        height: 800px;
+        background: radial-gradient(
+          circle,
+          rgba(124, 58, 237, 0.03) 0%,
+          rgba(6, 182, 212, 0.005) 40%,
+          rgba(0, 0, 0, 0) 70%
+        );
+        position: fixed;
+        transform: translate(-50%, -50%);
+        pointer-events: none;
+        z-index: -2;
+        mix-blend-mode: multiply;
+      }
+
+      /* Home Section */
+      .home {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        align-items: center;
+        gap: 6rem;
+        padding-top: 15rem;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .home-content {
+        animation: fadeInUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+      }
+
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* Greeting outline badge */
+      .greeting-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.6rem 1.4rem;
+        background: #f3f0ff;
+        border: 1px solid rgba(124, 58, 237, 0.2);
+        border-radius: 2rem;
+        color: var(--main-color);
+        font-size: 1.3rem;
+        font-weight: 600;
+        letter-spacing: 0.1rem;
+        margin-bottom: 2rem;
+        width: fit-content;
+      }
+
+      .home-content h3 {
+        font-size: 2.8rem;
+        font-weight: 600;
+        color: var(--text-color);
+      }
+
+      .home-content h1 {
+        font-size: 5.6rem;
+        font-weight: 800;
+        line-height: 1.2;
+        margin: 1rem 0;
+        color: var(--text-color);
+      }
+
+      .headline-text {
+        font-size: 2.6rem;
+        font-weight: 600;
+        color: var(--main-color);
+        margin-bottom: 2.5rem;
+      }
+
+      .home-content p {
+        font-size: 1.9rem;
+        margin-bottom: 3.5rem;
+        color: var(--text-muted);
+        line-height: 1.8;
+        max-width: 58rem;
+      }
+
+      /* Social Contacts with Usernames styling */
+      .contact-details {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+        margin-top: 3rem;
+      }
+
+      .contact-item {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+        font-size: 1.85rem;
+        color: var(--text-color);
+        font-weight: 500;
+      }
+
+      .contact-item i {
+        font-size: 2rem;
+        color: var(--main-color);
+        background: #f3f0ff;
+        width: 4rem;
+        height: 4rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        border: 1px solid rgba(124, 58, 237, 0.15);
+        transition: all 0.3s ease;
+      }
+
+      .contact-item:hover i {
+        background: var(--main-color);
+        color: #ffffff;
+        transform: scale(1.05);
+      }
+
+      .contact-item span {
+        font-weight: 500;
+      }
+
+      /* Home Image Side Portrait design */
+      .home-img-container {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 26rem;
+        height: 34rem;
+        margin: 0 auto;
+      }
+
+      .avatar-wrapper {
+        width: 50rem;
+        height: 50rem;
+        border-radius: 2.5rem;
+        overflow: hidden;
+        border: 4px solid #ffffff;
+        box-shadow: 0 10px 30px rgba(124, 58, 237, 0.08);
+        position: relative;
+        z-index: 2;
+        transition: transform 0.3s ease;
+      }
+
+      .avatar-wrapper:hover {
+        transform: scale(1.02);
+      }
+
+      .avatar-wrapper img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .avatar-ring-back {
+        position: absolute;
+        width: 25rem;
+        height: 33rem;
+        border-radius: 3rem;
+        border: 2px dashed rgba(124, 58, 237, 0.25);
+        z-index: 1;
+      }
+
+      @keyframes spin {
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* About Section */
+      .about {
+        background: #ffffff;
+        border-top: 1px solid var(--border-color);
+        border-bottom: 1px solid var(--border-color);
+      }
+
+      .about-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 6rem;
+      }
+
+      .about-img {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .about-img img {
+        width: 18vw;
+        border-radius: 2.5rem;
+        box-shadow: 0 10px 30px rgba(124, 58, 237, 0.06);
+        border: 1px solid var(--border-color);
+      }
+
+      .heading {
+        font-size: 4rem;
+        font-weight: 800;
+        color: var(--text-color);
+        margin-bottom: 4rem;
+      }
+
+      .heading span {
+        color: var(--main-color);
+      }
+
+      .about-content {
+        flex: 1;
+      }
+
+      .about-content p {
+        font-size: 1.8rem;
+        line-height: 1.8;
+        color: var(--text-muted);
+      }
+
+      /* Skills Section (Expertise split layout) */
+      .skills {
+        background: var(--bg-color);
+      }
+
+      .skills h2 {
+        text-align: center;
+      }
+
+      .skills-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 6rem;
+        margin-top: 5rem;
+      }
+
+      /* Left Side - Proficiency Bars */
+      .skills-left {
+        display: flex;
+        flex-direction: column;
+        gap: 3rem;
+      }
+
+      .skill-progress-bar {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .skill-info {
+        display: flex;
+        justify-content: space-between;
+        font-size: 1.6rem;
+        font-weight: 600;
+        color: var(--text-color);
+      }
+
+      .skill-track {
+        width: 100%;
+        height: 8px;
+        background: #e9e8f5;
+        border-radius: 4px;
+        overflow: hidden;
+      }
+
+      .skill-fill {
+        height: 100%;
+        background: linear-gradient(
+          90deg,
+          var(--main-color),
+          var(--main-color-hover)
+        );
+        border-radius: 4px;
+      }
+
+      /* Right Side - Grid tech cards */
+      .skills-right {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+      }
+
+      .tech-card {
+        background: var(--second-bg-color);
+        border: 1px solid var(--border-color);
+        padding: 2.5rem 1.5rem;
+        border-radius: 1.6rem;
+        text-align: center;
+        box-shadow: var(--shadow);
+        transition: all 0.3s ease;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1.2rem;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .tech-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: inherit;
+        background: radial-gradient(
+          150px circle at var(--mouse-x, 0) var(--mouse-y, 0),
+          rgba(124, 58, 237, 0.08),
+          transparent 45%
+        );
+        z-index: 0;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+
+      .tech-card:hover::before {
+        opacity: 1;
+      }
+
+      .tech-card:hover {
+        border-color: var(--main-color);
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(124, 58, 237, 0.06);
+      }
+
+      .tech-card i,
+      .tech-card span {
+        position: relative;
+        z-index: 1;
+      }
+
+      .tech-card i {
+        font-size: 3.6rem;
+        color: var(--main-color);
+      }
+
+      .tech-card span {
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: var(--text-color);
+      }
+
+      /* Experience Section */
+      .experience {
+        background: #ffffff;
+        border-top: 1px solid var(--border-color);
+      }
+
+      .experience-container {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 3.5rem;
+        margin-top: 5rem;
+      }
+
+      .experience-card {
+        background: var(--bg-color);
+        border: 1px solid var(--border-color);
+        padding: 3.5rem;
+        border-radius: 2rem;
+        box-shadow: var(--shadow);
+        transition: all 0.3s ease;
+        position: relative;
+        z-index: 1;
+      }
+
+      .experience-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: inherit;
+        background: radial-gradient(
+          350px circle at var(--mouse-x, 0) var(--mouse-y, 0),
+          rgba(124, 58, 237, 0.06),
+          transparent 45%
+        );
+        z-index: 0;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+
+      .experience-card:hover::before {
+        opacity: 1;
+      }
+
+      .experience-card:hover {
+        border-color: var(--main-color);
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(124, 58, 237, 0.06);
+      }
+
+      .experience-card * {
+        position: relative;
+        z-index: 1;
+      }
+
+      .experience-date {
+        display: inline-block;
+        padding: 0.6rem 1.4rem;
+        background: #f3f0ff;
+        border-radius: 2rem;
+        color: var(--main-color);
+        font-size: 1.3rem;
+        font-weight: 600;
+        margin-bottom: 2rem;
+      }
+
+      .experience-title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--text-color);
+        margin-bottom: 0.8rem;
+      }
+
+      .experience-company {
+        font-size: 1.6rem;
+        font-weight: 500;
+        color: var(--main-color);
+        margin-bottom: 2rem;
+      }
+
+      .experience-details {
+        list-style-type: none;
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      .experience-details li {
+        font-size: 1.48rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+        position: relative;
+        padding-left: 2rem;
+      }
+
+      .experience-details li::before {
+        content: "•";
+        color: var(--main-color);
+        font-weight: bold;
+        font-size: 2rem;
+        position: absolute;
+        left: 0;
+        top: -2px;
+      }
+
+      /* Portfolio / Projects Section */
+      .portfolio {
+        background: #ffffff;
+        border-top: 1px solid var(--border-color);
+      }
+
+      .portfolio h2 {
+        text-align: center;
+      }
+
+      .portfolio-container {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 3.5rem;
+        margin-top: 5rem;
+      }
+
+      .portfolio-card {
+        background: var(--second-bg-color);
+        border: 1px solid var(--border-color);
+        border-radius: 2rem;
+        overflow: hidden;
+        box-shadow: var(--shadow);
+        display: flex;
+        flex-direction: column;
+        transition: all 0.4s ease;
+        position: relative;
+      }
+
+      .portfolio-card::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: inherit;
+        background: radial-gradient(
+          350px circle at var(--mouse-x, 0) var(--mouse-y, 0),
+          rgba(124, 58, 237, 0.06),
+          transparent 45%
+        );
+        z-index: 0;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 0.3s ease;
+      }
+
+      .portfolio-card:hover::before {
+        opacity: 1;
+      }
+
+      .portfolio-card:hover {
+        border-color: var(--main-color);
+        transform: translateY(-6px);
+        box-shadow: 0 15px 35px rgba(124, 58, 237, 0.08);
+      }
+
+      .portfolio-img-box {
+        width: 100%;
+        height: 22rem;
+        overflow: hidden;
+        border-bottom: 1px solid var(--border-color);
+        position: relative;
+        z-index: 1;
+      }
+
+      .portfolio-img-box img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+      }
+
+      .portfolio-card:hover .portfolio-img-box img {
+        transform: scale(1.03);
+      }
+
+      .portfolio-info {
+        padding: 3rem;
+        display: flex;
+        flex-direction: column;
+        flex-grow: 1;
+        position: relative;
+        z-index: 1;
+      }
+
+      .portfolio-title {
+        font-size: 2rem;
+        font-weight: 700;
+        color: var(--text-color);
+        margin-bottom: 1.2rem;
+      }
+
+      .portfolio-desc {
+        font-size: 1.5rem;
+        color: var(--text-muted);
+        line-height: 1.6;
+        margin-bottom: 2.5rem;
+        font-weight: 400;
+      }
+
+      .portfolio-footer {
+        margin-top: auto;
+        border-top: 1px solid var(--border-color);
+        padding-top: 1.8rem;
+        display: flex;
+        align-items: center;
+      }
+
+      .portfolio-tags {
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: var(--main-color);
+      }
+
+      /* Responsive Layout adjustments */
+      @media (max-width: 991px) {
+        html {
+          font-size: 55%;
+        }
+
+        .home {
+          grid-template-columns: 1fr;
+          gap: 4rem;
+          padding-top: 12rem;
+          text-align: center;
+        }
+
+        .greeting-badge {
+          margin: 0 auto 2rem;
+        }
+
+        .home-content p {
+          margin-left: auto;
+          margin-right: auto;
+        }
+
+        .contact-details {
+          align-items: center;
+        }
+
+        .skills-grid {
+          grid-template-columns: 1fr;
+          gap: 5rem;
+        }
+
+        .about {
+          text-align: center;
+          padding: 6rem 9%;
+        }
+
+        .about-container {
+          flex-direction: column;
+          gap: 3rem;
+        }
+
+        .about-img img {
+          width: 30vw;
+          margin-bottom: 3rem;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .portfolio-container {
+          grid-template-columns: 1fr;
+          gap: 3rem;
+        }
+
+        .skills-right {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .about-img img {
+          width: 35vw;
+        }
+      }
+
+      @media (max-width: 450px) {
+        html {
+          font-size: 50%;
+        }
+
+        .skills-right {
+          grid-template-columns: 1fr;
+        }
+
+        .home-img-container {
+          width: 22rem;
+          height: 28rem;
+        }
+
+        .avatar-wrapper {
+          width: 18rem;
+          height: 24rem;
+          border-radius: 2rem;
+        }
+
+        .avatar-ring-back {
+          width: 20rem;
+          height: 26rem;
+          border-radius: 2.5rem;
+        }
+      }
+
+      /* Media Print overrides for PDF layout */
+      @media print {
+        body {
+          background: #ffffff !important;
+          color: #000000 !important;
+          overflow: visible !important;
+        }
+
+        .custom-cursor-dot,
+        .custom-cursor-outline,
+        .cursor-glow-bg,
+        .avatar-ring-back {
+          display: none !important;
+        }
+
+        .about {
+          page-break-before: always !important;
+          break-before: page !important;
+        }
+
+        .about-container {
+          display: flex !important;
+          flex-direction: column !important;
+          align-items: center !important;
+          text-align: center !important;
+          gap: 2rem !important;
+        }
+
+        .about-img img {
+          width: 240px !important;
+          height: 500px !important;
+          border-radius: 2rem !important;
+          margin-bottom: 2rem !important;
+        }
+
+        section {
+          min-height: auto !important;
+          padding: 3rem 5% !important;
+          page-break-inside: avoid !important;
+          break-inside: avoid !important;
+          background: #ffffff !important;
+          border: none !important;
+        }
+
+        .home {
+          padding-top: 4rem !important;
+          grid-template-columns: 1.3fr 0.7fr !important;
+          gap: 4rem !important;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4,
+        h5,
+        h6,
+        .heading {
+          color: #000000 !important;
+          text-shadow: none !important;
+        }
+
+        .heading span {
+          color: #000000 !important;
+          border-bottom: 2px solid #7c3aed;
+          padding-bottom: 4px;
+        }
+
+        .headline-text {
+          color: #3b3b3b !important;
+        }
+
+        .contact-item i {
+          background: #f3f0ff !important;
+          color: #7c3aed !important;
+          print-color-adjust: exact;
+          -webkit-print-color-adjust: exact;
+        }
+
+        .contact-item span {
+          color: #222222 !important;
+        }
+
+        .home-img-container {
+          width: 18rem !important;
+          height: 24rem !important;
+        }
+
+        .avatar-wrapper {
+          width: 16rem !important;
+          height: 22rem !important;
+          border: 2px solid #dddddd !important;
+          box-shadow: none !important;
+          border-radius: 2rem !important;
+        }
+
+        .skills-grid {
+          grid-template-columns: 1fr 1fr !important;
+          gap: 4rem !important;
+        }
+
+        .tech-card {
+          background: #ffffff !important;
+          border: 1px solid #dddddd !important;
+          box-shadow: none !important;
+          padding: 1.5rem 1rem !important;
+        }
+
+        .tech-card i {
+          color: #7c3aed !important;
+          print-color-adjust: exact;
+          -webkit-print-color-adjust: exact;
+        }
+
+        .tech-card span {
+          color: #222222 !important;
+        }
+
+        .portfolio-container {
+          grid-template-columns: repeat(2, 1fr) !important;
+          gap: 2.5rem !important;
+        }
+
+        .portfolio-card {
+          background: #ffffff !important;
+          border: 1px solid #dddddd !important;
+          box-shadow: none !important;
+          page-break-inside: avoid !important;
+          break-inside: avoid !important;
+        }
+
+        .portfolio-title {
+          color: #000000 !important;
+        }
+
+        .portfolio-desc {
+          color: #444444 !important;
+        }
+
+        .portfolio-tags {
+          color: #7c3aed !important;
+          print-color-adjust: exact;
+          -webkit-print-color-adjust: exact;
+        }
+
+        .experience-card {
+          background: #ffffff !important;
+          border: 1px solid #dddddd !important;
+          box-shadow: none !important;
+          page-break-inside: avoid !important;
+          break-inside: avoid !important;
+        }
+
+        .experience-date {
+          background: #f3f0ff !important;
+          color: #7c3aed !important;
+          print-color-adjust: exact;
+          -webkit-print-color-adjust: exact;
+        }
+
+        .experience-company {
+          color: #7c3aed !important;
+          print-color-adjust: exact;
+          -webkit-print-color-adjust: exact;
+        }
+
+        .interpersonal-item i {
+          color: #7c3aed !important;
+          print-color-adjust: exact;
+          -webkit-print-color-adjust: exact;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Custom Cursor elements -->
+    <div class="custom-cursor-dot"></div>
+    <div class="custom-cursor-outline"></div>
+
+    <!-- Home / Hero Section (Flat Print Format) -->
+    <section class="home" id="home">
+      <div class="home-content">
+        <div class="greeting-badge">HELLO, I'M</div>
+        <h1>Naufa Eka Muyassar</h1>
+        <h3 class="headline-text">
+          Informatics Student | Web Developer | Curious Learner
+        </h3>
+        <p>
+          Saya mahasiswa Teknik Informatika & Web Developer yang berdedikasi
+          menciptakan aplikasi web interaktif, fungsional, dan ramah pengguna.
+          Mari jelajahi proyek saya di bawah ini.
+        </p>
+
+        <!-- Social Contacts with Usernames -->
+        <div class="contact-details">
+          <div class="contact-item">
+            <i class="bx bxl-linkedin"></i>
+            <span>linkedin.com/in/naufa-eka-muyassar/</span>
+          </div>
+          <div class="contact-item">
+            <i class="bx bxl-github"></i>
+            <span>github.com/ekanaufa117</span>
+          </div>
+          <div class="contact-item">
+            <i class="bx bxl-instagram"></i>
+            <span>instagram.com/n._e_.m/</span>
+          </div>
+          <div class="contact-item">
+            <i class="bx bxl-whatsapp"></i>
+            <span>+62 897-7289-335</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Circular Avatar Frame -->
+      <div class="home-img-container">
+        <div class="avatar-wrapper">
+          <img src="img/1_MyPhoto.jpg" alt="My Photo" />
+        </div>
+        <div class="avatar-ring-back"></div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+      <h2 class="heading">About <span>Me</span></h2>
+      <div class="about-container">
+        <div class="about-img">
+          <img src="img/2_MyPhoto.jpg" alt="About Photo" />
+        </div>
+        <div class="about-content">
+          <p>
+            Saya merupakan mahasiswa S1 Program Studi Teknik Informatika di
+            Institut DIgital Ekonomi LPKIA yang memiliki minat dalam
+            pengembangan perangkat lunak, khususnya aplikasi berbasis web.
+            Selama menjalani perkuliahan, saya berpengalaman mengembangkan
+            berbagai proyek yang berfokus pada penyelesaian permasalahan
+            menggunakan teknologi, mulai dari sistem informasi, aplikasi
+            pendukung operasional, hingga platform berbasis web.
+            <br />
+            <br />
+            Saya percaya bahwa teknologi bukan sekadar tentang menulis kode,
+            tetapi tentang memahami kebutuhan pengguna dan menciptakan solusi
+            yang memberikan manfaat nyata. Oleh karena itu, saya terus berusaha
+            mengembangkan kemampuan teknis sekaligus memperluas pemahaman
+            terhadap proses bisnis agar dapat memberikan kontribusi yang lebih
+            baik di dunia kerja.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills Section (Expertise Layout) -->
+    <section class="skills" id="skills">
+      <h2 class="heading">My <span>Expertise</span></h2>
+      <div class="skills-grid">
+        <!-- Left Column: Proficiency Bars -->
+        <div class="skills-left">
+          <div class="skill-progress-bar">
+            <div class="skill-info">
+              <span>Web Development</span>
+              <span>90%</span>
+            </div>
+            <div class="skill-track">
+              <div class="skill-fill" style="width: 90%"></div>
+            </div>
+          </div>
+          <div class="skill-progress-bar">
+            <div class="skill-info">
+              <span>Database Management</span>
+              <span>80%</span>
+            </div>
+            <div class="skill-track">
+              <div class="skill-fill" style="width: 80%"></div>
+            </div>
+          </div>
+          <div class="skill-progress-bar">
+            <div class="skill-info">
+              <span>Networking & Configuration</span>
+              <span>85%</span>
+            </div>
+            <div class="skill-track">
+              <div class="skill-fill" style="width: 85%"></div>
+            </div>
+          </div>
+          <div class="skill-progress-bar">
+            <div class="skill-info">
+              <span>Tools & Setup</span>
+              <span>85%</span>
+            </div>
+            <div class="skill-track">
+              <div class="skill-fill" style="width: 85%"></div>
+            </div>
+          </div>
+          <div class="skill-progress-bar">
+            <div class="skill-info">
+              <span>Data Management</span>
+              <span>70%</span>
+            </div>
+            <div class="skill-track">
+              <div class="skill-fill" style="width: 70%"></div>
+            </div>
+          </div>
+
+          <!-- Interpersonal Skills -->
+          <div class="interpersonal-skills" style="margin-top: 3.5rem">
+            <h3
+              style="
+                font-size: 2rem;
+                font-weight: 700;
+                color: var(--text-color);
+                margin-bottom: 2rem;
+                text-align: left;
+              "
+            >
+              Interpersonal Skills
+            </h3>
+            <div
+              class="interpersonal-list"
+              style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem"
+            >
+              <div
+                class="interpersonal-item"
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 1rem;
+                  font-size: 1.5rem;
+                  color: var(--text-color);
+                  font-weight: 500;
+                "
+              >
+                <i
+                  class="bx bx-check-circle"
+                  style="color: var(--main-color); font-size: 2rem"
+                ></i>
+                <span>Great at Teamwork</span>
+              </div>
+              <div
+                class="interpersonal-item"
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 1rem;
+                  font-size: 1.5rem;
+                  color: var(--text-color);
+                  font-weight: 500;
+                "
+              >
+                <i
+                  class="bx bx-check-circle"
+                  style="color: var(--main-color); font-size: 2rem"
+                ></i>
+                <span>Passion for Learning</span>
+              </div>
+              <div
+                class="interpersonal-item"
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 1rem;
+                  font-size: 1.5rem;
+                  color: var(--text-color);
+                  font-weight: 500;
+                "
+              >
+                <i
+                  class="bx bx-check-circle"
+                  style="color: var(--main-color); font-size: 2rem"
+                ></i>
+                <span>Open Minded</span>
+              </div>
+              <div
+                class="interpersonal-item"
+                style="
+                  display: flex;
+                  align-items: center;
+                  gap: 1rem;
+                  font-size: 1.5rem;
+                  color: var(--text-color);
+                  font-weight: 500;
+                "
+              >
+                <i
+                  class="bx bx-check-circle"
+                  style="color: var(--main-color); font-size: 2rem"
+                ></i>
+                <span>Responsible</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Column: Technology Icon Grids -->
+        <div class="skills-right">
+          <div class="tech-card">
+            <i class="bx bx-layer"></i>
+            <span>Laravel</span>
+          </div>
+          <div class="tech-card">
+            <i class="bx bxl-html5"></i>
+            <span>HTML5</span>
+          </div>
+          <div class="tech-card">
+            <i class="bx bxl-css3"></i>
+            <span>CSS3</span>
+          </div>
+          <div class="tech-card">
+            <i class="bx bxl-javascript"></i>
+            <span>JavaScript</span>
+          </div>
+          <div class="tech-card">
+            <i class="bx bxl-bootstrap"></i>
+            <span>Bootstrap</span>
+          </div>
+          <div class="tech-card">
+            <i class="bx bxs-data"></i>
+            <span>MySQL</span>
+          </div>
+          <div class="tech-card">
+            <i class="bx bxl-github"></i>
+            <span>GitHub</span>
+          </div>
+          <div class="tech-card">
+            <i class="bx bx-server"></i>
+            <span>MikroTik</span>
+          </div>
+          <div class="tech-card">
+            <i class="bx bx-cog"></i>
+            <span>Git Tools</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section class="experience" id="experience">
+      <h2 class="heading">My <span>Experience</span></h2>
+      <div class="experience-container">
+        <!-- Experience 1 -->
+        <div class="experience-card">
+          <span class="experience-date">Jul 2025 - September 2025</span>
+          <h3 class="experience-title">Internship, Supply Chain Management</h3>
+          <h4 class="experience-company">PT LEN Industri (Persero)</h4>
+          <ul class="experience-details">
+            <li>
+              Memverifikasi kelengkapan dan kesesuaian dokumen Purchase Order
+              berdasarkan kontrak perusahaan untuk memastikan kelancaran proses
+              pengadaan barang.
+            </li>
+            <li>
+              Melakukan validasi silang data Purchase Order antara pangkalan
+              data utama perusahaan dan Microsoft Excel yang berjumlah lebih
+              dari 2000 data Purchase Order, mengidentifikasi ketidaksesuaian
+              data untuk menjaga tingkat akurasi administrasi.
+            </li>
+            <li>
+              Mengelola arsip dokumen pengadaan secara terstruktur dan
+              berkoordinasi erat dengan pembimbing dalam penyusunan laporan
+              rutin menggunakan fungsi-fungsi dalam Microsoft Excel.
+            </li>
+            <li>
+              Mengembangkan sistem pemantauan "Pengingat Pesanan", yang
+              mengkategorikan pesanan berdasarkan status, membantu divisi SCM
+              dalam melacak alur informasi pengadaan..
+            </li>
+          </ul>
+        </div>
+
+        <!-- Experience 2 -->
+        <div class="experience-card">
+          <span class="experience-date">2021 - 2023</span>
+          <h3 class="experience-title">
+            Cash Processing Center (CPC) & Cash in Transit (CIT)
+          </h3>
+          <h4 class="experience-company">PT Kelola Jasa Artha (Kejar)</h4>
+          <ul class="experience-details">
+            <li>
+              Menunjukkan tingkat keandalan tinggi dalam menyortir uang tunai
+              sesuai standar ketat Bank Indonesia untuk menjaga kualitas uang
+              yang beredar.
+            </li>
+            <li>
+              Mematuhi seluruh Prosedur Operasional Standar keamanan dan tata
+              tertib di lingkungan pusat pengolahan uang dengan pengawasan
+              ketat.
+            </li>
+            <li>
+              Menyelesaikan pelatihan pengawalan uang tunai, memahami rute
+              pendistribusian yang aman, penilaian risiko, dan protokol darurat
+              operasional logistik.
+            </li>
+            <li>
+              Berkolaborasi dalam tim untuk memverifikasi setoran harian dan
+              secara proaktif mengidentifikasi serta menelusuri ketidaksesuaian
+              jumlah data.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section class="portfolio" id="portfolio">
+      <h2 class="heading">My <span>Projects</span></h2>
+      <div class="portfolio-container">
+        <!-- Project 1 -->
+        <div class="portfolio-card">
+          <div class="portfolio-img-box">
+            <img src="img/Project/P1.png" alt="Pixa CV ATS Generator" />
+          </div>
+          <div class="portfolio-info">
+            <h3 class="portfolio-title">Pixa CV ATS Generator</h3>
+            <p class="portfolio-desc">
+              Platform SaaS pembuat CV otomatis standar ATS untuk fresh
+              graduate.
+            </p>
+            <div class="portfolio-footer">
+              <span class="portfolio-tags">Laravel Web App &bull; SaaS</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="portfolio-card">
+          <div class="portfolio-img-box">
+            <img src="img/Project/P2.png" alt="SIAKAD SMK Marhas Margahayu" />
+          </div>
+          <div class="portfolio-info">
+            <h3 class="portfolio-title">SIAKAD SMK Marhas Margahayu</h3>
+            <p class="portfolio-desc">
+              Sistem Informasi Akademik untuk mempermudah kegiatan belajar
+              mengajar
+            </p>
+            <div class="portfolio-footer">
+              <span class="portfolio-tags"
+                >Laravel Web &bull; Manajemen Sekolah</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="portfolio-card">
+          <div class="portfolio-img-box">
+            <img src="img/Project/P3.png" alt="Reminder Purchase Order" />
+          </div>
+          <div class="portfolio-info">
+            <h3 class="portfolio-title">Reminder Purchase Order</h3>
+            <p class="portfolio-desc">
+              Sistem informasi untuk mengingatkan user tentang Purchase Order
+              yang akan mendekati atau sudah jatuh tempo
+            </p>
+            <div class="portfolio-footer">
+              <span class="portfolio-tags"
+                >Laravel Web App &bull; Manajemen Proyek</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 4 -->
+        <div class="portfolio-card">
+          <div class="portfolio-img-box">
+            <img src="img/Project/P4.png" alt="Point of Sale - Digicaf" />
+          </div>
+          <div class="portfolio-info">
+            <h3 class="portfolio-title">Point of Sale - Digicaf</h3>
+            <p class="portfolio-desc">
+              Aplikasi Point of Sale cafe untuk melakukan penjualan, pemantauan
+              stok barang, dan pelaporan.
+            </p>
+            <div class="portfolio-footer">
+              <span class="portfolio-tags"
+                >Framework7 &bull; Point of Sale</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Inlined print-specific cursor and spotlights interaction -->
+    <script>
+      // Interactive Custom Cursor
+      const cursorDot = document.querySelector(".custom-cursor-dot");
+      const cursorOutline = document.querySelector(".custom-cursor-outline");
+
+      // Only run cursor animations if not a touch device
+      const isTouchDevice =
+        "ontouchstart" in window || navigator.maxTouchPoints > 0;
+
+      if (isTouchDevice) {
+        if (cursorDot) cursorDot.style.display = "none";
+        if (cursorOutline) cursorOutline.style.display = "none";
+        document.documentElement.style.cursor = "auto";
+      } else {
+        let mouseX = 0;
+        let mouseY = 0;
+        let outlineX = 0;
+        let outlineY = 0;
+
+        // Track mouse position
+        window.addEventListener("mousemove", (e) => {
+          mouseX = e.clientX;
+          mouseY = e.clientY;
+
+          // Immediate position for dot
+          if (cursorDot) {
+            cursorDot.style.left = mouseX + "px";
+            cursorDot.style.top = mouseY + "px";
+          }
+        });
+
+        // Custom outline lag animation (requestAnimationFrame)
+        function animateOutline() {
+          const ease = 0.15;
+          outlineX += (mouseX - outlineX) * ease;
+          outlineY += (mouseY - outlineY) * ease;
+
+          if (cursorOutline) {
+            cursorOutline.style.left = outlineX + "px";
+            cursorOutline.style.top = outlineY + "px";
+          }
+
+          requestAnimationFrame(animateOutline);
+        }
+        requestAnimationFrame(animateOutline);
+
+        // Expand on hover
+        const hoverables = document.querySelectorAll(
+          "a, button, input, textarea, select, .logo, .social-media a, .contact-item, .tech-card, .portfolio-card",
+        );
+        hoverables.forEach((item) => {
+          item.addEventListener("mouseenter", () => {
+            if (cursorDot) cursorDot.classList.add("hovered");
+            if (cursorOutline) cursorOutline.classList.add("hovered");
+          });
+          item.addEventListener("mouseleave", () => {
+            if (cursorDot) cursorDot.classList.remove("hovered");
+            if (cursorOutline) cursorOutline.classList.remove("hovered");
+          });
+        });
+
+        // Ripple effect on click
+        window.addEventListener("click", (e) => {
+          const ripple = document.createElement("div");
+          ripple.className = "cursor-ripple";
+          ripple.style.left = e.clientX + "px";
+          ripple.style.top = e.clientY + "px";
+          document.body.appendChild(ripple);
+
+          ripple.addEventListener("animationend", () => {
+            ripple.remove();
+          });
+        });
+      }
+
+      // Background soft cursor glow spotlight tracking
+      const glowBg = document.createElement("div");
+      glowBg.className = "cursor-glow-bg";
+      document.body.appendChild(glowBg);
+
+      window.addEventListener("mousemove", (e) => {
+        glowBg.style.left = e.clientX + "px";
+        glowBg.style.top = e.clientY + "px";
+      });
+
+      // Card Spotlight Glow coordinate tracking
+      const spotlightCards = document.querySelectorAll(
+        ".tech-card, .portfolio-card",
+      );
+      spotlightCards.forEach((card) => {
+        card.addEventListener("mousemove", (e) => {
+          const rect = card.getBoundingClientRect();
+          const x = e.clientX - rect.left;
+          const y = e.clientY - rect.top;
+          card.style.setProperty("--mouse-x", x + "px");
+          card.style.setProperty("--mouse-y", y + "px");
+        });
+      });
+    </script>
+  </body>
+</html>
