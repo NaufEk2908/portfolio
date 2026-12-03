@@ -18,8 +18,6 @@
     />
     <!-- Custom CSS Stylesheet for self-contained layout -->
     <style>
-      @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap");
-
       * {
         margin: 0;
         padding: 0;
@@ -74,22 +72,22 @@
         background: var(--main-color);
       }
 
-      /* Custom Interactive Cursor */
-      html,
-      body {
+      /* Custom Interactive Cursor (enabled via JS on non-touch devices) */
+      .has-custom-cursor,
+      .has-custom-cursor body {
         cursor: none;
       }
 
-      a,
-      button,
-      input,
-      textarea,
-      select,
-      .logo,
-      #menu-icon,
-      .social-media a,
-      .footer-iconTop a,
-      .contact-item {
+      .has-custom-cursor a,
+      .has-custom-cursor button,
+      .has-custom-cursor input,
+      .has-custom-cursor textarea,
+      .has-custom-cursor select,
+      .has-custom-cursor .logo,
+      .has-custom-cursor #menu-icon,
+      .has-custom-cursor .social-media a,
+      .has-custom-cursor .footer-iconTop a,
+      .has-custom-cursor .contact-item {
         cursor: none !important;
       }
 
@@ -306,8 +304,8 @@
       }
 
       .avatar-wrapper {
-        width: 50rem;
-        height: 50rem;
+        width: 24rem;
+        height: 32rem;
         border-radius: 2.5rem;
         overflow: hidden;
         border: 4px solid #ffffff;
@@ -856,8 +854,10 @@
         }
 
         .about-img img {
-          width: 240px !important;
-          height: 500px !important;
+          width: 220px !important;
+          height: auto !important;
+          max-height: 300px !important;
+          object-fit: cover !important;
           border-radius: 2rem !important;
           margin-bottom: 2rem !important;
         }
@@ -1059,7 +1059,7 @@
         <div class="about-content">
           <p>
             Saya merupakan mahasiswa S1 Program Studi Teknik Informatika di
-            Institut DIgital Ekonomi LPKIA yang memiliki minat dalam
+            Institut Digital Ekonomi LPKIA yang memiliki minat dalam
             pengembangan perangkat lunak, khususnya aplikasi berbasis web.
             Selama menjalani perkuliahan, saya berpengalaman mengembangkan
             berbagai proyek yang berfokus pada penyelesaian permasalahan
@@ -1290,7 +1290,7 @@
             <li>
               Mengembangkan sistem pemantauan "Pengingat Pesanan", yang
               mengkategorikan pesanan berdasarkan status, membantu divisi SCM
-              dalam melacak alur informasi pengadaan..
+              dalam melacak alur informasi pengadaan.
             </li>
           </ul>
         </div>
@@ -1418,11 +1418,11 @@
       const isTouchDevice =
         "ontouchstart" in window || navigator.maxTouchPoints > 0;
 
-      if (isTouchDevice) {
+      if (isTouchDevice || !cursorDot || !cursorOutline) {
         if (cursorDot) cursorDot.style.display = "none";
         if (cursorOutline) cursorOutline.style.display = "none";
-        document.documentElement.style.cursor = "auto";
       } else {
+        document.documentElement.classList.add("has-custom-cursor");
         let mouseX = 0;
         let mouseY = 0;
         let outlineX = 0;

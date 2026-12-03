@@ -1,40 +1,48 @@
 // Toggle menu icon
-let menuIcon = document.querySelector('#menu-icon');
-let navbar = document.querySelector('.navbar');
+const menuBtn = document.querySelector('#menu-icon');
+const menuGlyph = menuBtn ? menuBtn.querySelector('i') : null;
+const navbar = document.querySelector('.navbar');
 
-if (menuIcon && navbar) {
-    menuIcon.onclick = () => {
-        menuIcon.classList.toggle('bx-x');
-        navbar.classList.toggle('active');
-    };
+function closeMobileMenu() {
+    if (!menuBtn || !navbar) return;
+    navbar.classList.remove('active');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    if (menuGlyph) menuGlyph.classList.remove('bx-x');
+}
+
+if (menuBtn && navbar) {
+    menuBtn.addEventListener('click', () => {
+        const isOpen = navbar.classList.toggle('active');
+        menuBtn.setAttribute('aria-expanded', String(isOpen));
+        if (menuGlyph) menuGlyph.classList.toggle('bx-x', isOpen);
+    });
 }
 
 // Scroll sections active link
-let sections = document.querySelectorAll('section');
-let navLinks = document.querySelectorAll('header nav a');
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('header nav a');
 
-window.onscroll = () => {
+window.addEventListener('scroll', () => {
+    const top = window.scrollY;
+
     sections.forEach(sec => {
-        let top = window.scrollY;
-        let offset = sec.offsetTop - 150;
-        let height = sec.offsetHeight;
-        let id = sec.getAttribute('id');
+        const offset = sec.offsetTop - 150;
+        const height = sec.offsetHeight;
+        const id = sec.getAttribute('id');
 
-        if(top >= offset && top < offset + height) {
-            navLinks.forEach(links => {
-                links.classList.remove('active');
-                const activeLink = document.querySelector('header nav a[href*=' + id + ']');
-                if (activeLink) activeLink.classList.add('active');
+        if (id && top >= offset && top < offset + height) {
+            navLinks.forEach(link => {
+                link.classList.toggle('active', link.getAttribute('href') === `#${id}`);
             });
-        };
+        }
     });
 
-    // Remove toggle icon and navbar when click navbar link (scroll)
-    if (menuIcon && navbar) {
-        menuIcon.classList.remove('bx-x');
-        navbar.classList.remove('active');
-    }
-};
+    closeMobileMenu();
+});
+
+navLinks.forEach(link => {
+    link.addEventListener('click', closeMobileMenu);
+});
 
 // Typed JS
 const multipleTextElement = document.querySelector('.multiple-text');
@@ -55,11 +63,11 @@ const cursorOutline = document.querySelector('.custom-cursor-outline');
 // Only run cursor animations if not a touch device
 const isTouchDevice = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
 
-if (isTouchDevice) {
+if (isTouchDevice || !cursorDot || !cursorOutline) {
     if (cursorDot) cursorDot.style.display = 'none';
     if (cursorOutline) cursorOutline.style.display = 'none';
-    document.documentElement.style.cursor = 'auto';
 } else {
+    document.documentElement.classList.add('has-custom-cursor');
     let mouseX = 0;
     let mouseY = 0;
     let outlineX = 0;
@@ -126,7 +134,7 @@ window.addEventListener('mousemove', (e) => {
 });
 
 // Card Spotlight Glow coordinate tracking
-const spotlightCards = document.querySelectorAll('.skills-box, .portfolio-card, .services-box');
+const spotlightCards = document.querySelectorAll('.skills-box, .portfolio-card, .experience-card');
 spotlightCards.forEach(card => {
     card.addEventListener('mousemove', (e) => {
         const rect = card.getBoundingClientRect();
@@ -136,3 +144,33 @@ spotlightCards.forEach(card => {
         card.style.setProperty('--mouse-y', `${y}px`);
     });
 });
+
+// Contact Form Handling (static-safe feedback until a backend/Formspree endpoint is added)
+const contactForm = document.querySelector('#contact-form');
+const formStatus = document.querySelector('#form-status');
+
+if (contactForm && formStatus) {
+    contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = contactForm.querySelector('#contact-name')?.value.trim();
+        const email = contactForm.querySelector('#contact-email')?.value.trim();
+        const message = contactForm.querySelector('#contact-message')?.value.trim();
+
+        if (!name || !email || !message) {
+            formStatus.textContent = 'Mohon lengkapi nama, email, dan pesan terlebih dahulu.';
+            formStatus.className = 'form-status error';
+            return;
+        }
+
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            formStatus.textContent = 'Format alamat email tidak valid.';
+            formStatus.className = 'form-status error';
+            return;
+        }
+
+        formStatus.textContent =
+            'Terima kasih! Formulir ini belum terhubung ke server email. Silakan hubungi saya langsung melalui LinkedIn atau Instagram di atas.';
+        formStatus.className = 'form-status success';
+        contactForm.reset();
+    });
+}
